@@ -1,0 +1,13 @@
+-- ============================================================
+-- 00_config.sql.example
+-- Copiez ce fichier en 00_config.sql, changez les valeurs, et AJOUTEZ
+-- 00_config.sql DANS .gitignore (jamais dans Git).
+-- ============================================================
+DEFINE cs              = 'localhost:1521/FREEPDB1'
+DEFINE pwd_sys         = 'MotDePasseSYS'
+DEFINE pwd_owner       = 'ChangeMe_Owner_2026#'
+DEFINE pwd_app         = 'ChangeMe_App_2026#'
+DEFINE pwd_acheteur    = 'ChangeMe_Ach_2026#'
+DEFINE pwd_vendeur     = 'ChangeMe_Ven_2026#'
+DEFINE pwd_superviseur = 'ChangeMe_Sup_2026#'
+DEFINE pwd_directeur   = 'ChangeMe_Dir_2026#'
