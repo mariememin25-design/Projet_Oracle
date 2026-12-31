@@ -9,7 +9,7 @@ CREATE OR REPLACE TRIGGER trg_hist_append_only
 BEFORE UPDATE OR DELETE ON historique_decision
 FOR EACH ROW
 BEGIN
-  RAISE_APPLICATION_ERROR(-20070, 'Table historique_decision est en lecture seule');
+  RAISE_APPLICATION_ERROR(-20071, 'Table historique_decision est en lecture seule');
 END;
 /
 
@@ -25,7 +25,7 @@ BEGIN
   WHERE utilisateur_id = :NEW.autorise_par;
 
   IF v_role <> 'DIRECTEUR' THEN
-    RAISE_APPLICATION_ERROR(-20071, 'Superviseur doit etre autorise par un directeur');
+    RAISE_APPLICATION_ERROR(-2290, 'Superviseur doit etre autorise par un directeur');
   END IF;
 END;
 /

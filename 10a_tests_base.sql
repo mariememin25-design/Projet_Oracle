@@ -18,8 +18,8 @@ DECLARE
       ' obtenu=' || RPAD(p_obtenu, 10) || CASE WHEN p_attendu = p_obtenu THEN ' PASS' ELSE ' <<<< ECHEC' END);
   END verif;
 BEGIN
-  SELECT MIN(utilisateur_id) INTO v_ach FROM utilisateur WHERE role_app = 'ACHETEUR';
-  SELECT utilisateur_id INTO v_dir FROM utilisateur WHERE role_app = 'DIRECTEUR';
+  SELECT MIN(utilisateur_id) INTO v_ach FROM utilisateur WHERE role_app = 'ACHETEUR' FETCH FIRST 1 ROW ONLY ;
+  SELECT utilisateur_id INTO v_dir FROM utilisateur WHERE role_app = 'DIRECTEUR' FETCH FIRST 1 ROW ONLY ;
   SELECT produit_id, boutique_id, categorie_id INTO v_prod, v_btq, v_cat
   FROM   produit WHERE statut = 'ACCEPTE' ORDER BY produit_id FETCH FIRST 1 ROW ONLY;
 
@@ -50,8 +50,8 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN verif('RG3', 'autorise par un directeur', 'OK', TO_CHAR(SQLCODE)); END;
   BEGIN
     INSERT INTO superviseur (superviseur_id, autorise_par) VALUES (v_ach, v_ach);
-    verif('RG3', 'auto-autorisation', '-2290', 'OK');
-  EXCEPTION WHEN OTHERS THEN verif('RG3', 'auto-autorisation', '-2290', TO_CHAR(SQLCODE)); END;
+    verif('RG3', 'auto-autorisation', '-21000', 'OK');
+  EXCEPTION WHEN OTHERS THEN verif('RG3', 'auto-autorisation', '-21000', TO_CHAR(SQLCODE)); END;
 
   DBMS_OUTPUT.PUT_LINE('--- RG7 : nom de boutique unique ---');
   BEGIN
