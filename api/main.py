@@ -197,3 +197,26 @@ def enregistrer_paiement(data: PaiementInput):
                 return {"paiement_id": int(out_id.getvalue())}
     except oracledb.DatabaseError as e:
         handle_ora_error(e)
+
+
+
+@app.get("/produits")
+def lister_produits():
+    try:
+        with get_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT produit_id, nom, prix, stock, statut
+                    FROM ecom_owner.produit
+                    WHERE statut = 'ACCEPTE' AND stock > 0
+                    ORDER BY produit_id DESC
+                    FETCH FIRST 20 ROWS ONLY
+                """)
+                rows = cur.fetchall()
+                return [
+                    {"produit_id": r[0], "nom": r[1], "prix": float(r[2]),
+                     "stock": r[3], "statut": r[4]}
+                    for r in rows
+                ]
+    except oracledb.DatabaseError as e:
+        handle_ora_error(e)

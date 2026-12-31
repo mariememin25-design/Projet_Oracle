@@ -1,0 +1,5 @@
+body { font-family: 'Segoe UI', Tahoma, sans-serif; }
+.card { border-radius: 10px; }
+.navbar-brand { font-weight: bold; }
+.msg-success { color: #155724; background: #d4edda; padding: 8px; border-radius: 5px; }
+.msg-error { color: #721c24; background: #f8d7da; padding: 8px; border-radius: 5px; }
