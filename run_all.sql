@@ -27,8 +27,8 @@ CONNECT ecom_owner/"&pwd_owner"@&cs
 @@06_vues.sql
 @@07_packages.sql
 @@07c_pkg_admin.sql       
--- @@07d_pkg_commande.sql     (Personne B)
--- @@08_declencheurs_job.sql  (Personne B)
+@@07c_pkg_commande.sql     
+@@08_declencheurs_job.sql  
 @@09_securite.sql
 
 CONNECT sys/"&pwd_sys"@&cs AS SYSDBA
